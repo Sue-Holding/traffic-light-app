@@ -1,0 +1,103 @@
+.App {
+  text-align: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.traffic-light {
+  width: 100px;
+  margin: 20px auto;
+  padding: 10px;
+  background: #333;
+  border-radius: 10px;
+  position: relative;
+}
+
+.led {
+  width: 60px;
+  height: 60px;
+  margin: 10px auto;
+  border-radius: 50%;
+  background-color: grey;
+  box-shadow: 0 0 10px #000;
+  transition: background-color 0.3s;
+}
+
+.led.red.on { background-color: red; }
+.led.yellow.on { background-color: yellow; }
+.led.green.on { background-color: green; }
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.timer {
+  margin-top: 10px;
+  color: white;
+  font-weight: bold;
+}
+
+/* for the car */
+.road {
+  position: relative;
+  width: 300px;
+  height: 50px;
+  margin: 20px auto;
+  background: #444;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.car {
+  position: absolute;
+  width: 60px;
+  height: 30px;
+  background: blue;
+  top: 10px;
+  left: -70px;
+  border-radius: 5px;
+  animation: drive 4s linear infinite;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 5px;
+}
+
+/* wheels */
+.car::before,
+.car::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  width: 15px;
+  height: 15px;
+  background: black;
+  border-radius: 50%;
+}
+
+.car::before {
+  left: 8px;
+}
+.car::after {
+  right: 8px;
+}
+
+/* window */
+.car .window {
+  position: absolute;
+  top: 4px;
+  left: 15px;
+  width: 30px;
+  height: 12px;
+  background: lightblue;
+  border-radius: 3px;
+}
+
+@keyframes drive {
+  0% { left: -50px; }
+  100% { left: 310px; }
+}
